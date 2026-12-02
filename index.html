@@ -636,7 +636,16 @@ a.navlink:hover::after{transform:scaleX(1)}
       <h2 class="ttl" style="margin:0 0 16px;text-align:center;font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:900;letter-spacing:-0.02em">{{t.videoTitle}}</h2>
       <p style="margin:0 auto 40px;max-width:700px;text-align:center;font-size:19px;color:#424245;word-break:keep-all">{{t.videoSub}}</p>
       <div class="reveal" style="position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(37,99,201,0.18)">
-        <iframe src="https://www.youtube.com/embed/-BLDHQ4PfDE?list=PLGMAVyasCSnU" title="{{t.videoTitle}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+        <sc-if value="{{vidPlay}}" hint-placeholder-val="{{ false }}">
+          <iframe src="https://www.youtube.com/embed/-BLDHQ4PfDE?list=PLGMAVyasCSnU&amp;autoplay=1&amp;start=4&amp;rel=0" title="{{t.videoTitle}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+        </sc-if>
+        <sc-if value="{{!vidPlay}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{vidGo}}" aria-label="{{t.videoPlay}}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#000;display:block">
+            <img src="images/01a1b28c5ebf5f6799a0137cf55e9543.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+            <span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:68px;border-radius:20px;background:#e8322a;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.35)"><span style="width:0;height:0;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:26px solid #ffffff;margin-left:6px"></span></span>
+            <span style="position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.6) 100%);color:#ffffff;font-size:20px;font-weight:800;text-align:left">{{t.videoPlay}}</span>
+          </button>
+        </sc-if>
       </div>
       <p style="margin:20px auto 28px;max-width:700px;text-align:center;font-size:17px;color:#55555a;word-break:keep-all">{{t.videoHint}}</p>
       <div style="text-align:center">
@@ -709,7 +718,16 @@ a.navlink:hover::after{transform:scaleX(1)}
         <h3 style="margin:0 0 8px;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-0.02em">{{t.videoTitle}}</h3>
         <p style="margin:0 0 20px;font-size:17px;color:#55555a;word-break:keep-all">{{t.videoHint}}</p>
         <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;margin:0 0 22px">
-          <iframe src="https://www.youtube.com/embed/-BLDHQ4PfDE?list=PLGMAVyasCSnU" title="{{t.videoTitle}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+          <sc-if value="{{vidPlayG}}" hint-placeholder-val="{{ false }}">
+          <iframe src="https://www.youtube.com/embed/-BLDHQ4PfDE?list=PLGMAVyasCSnU&amp;autoplay=1&amp;start=4&amp;rel=0" title="{{t.videoTitle}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+        </sc-if>
+        <sc-if value="{{!vidPlayG}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{vidGoG}}" aria-label="{{t.videoPlay}}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#000;display:block">
+            <img src="images/01a1b28c5ebf5f6799a0137cf55e9543.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+            <span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:68px;border-radius:20px;background:#e8322a;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.35)"><span style="width:0;height:0;border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:26px solid #ffffff;margin-left:6px"></span></span>
+            <span style="position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.6) 100%);color:#ffffff;font-size:20px;font-weight:800;text-align:left">{{t.videoPlay}}</span>
+          </button>
+        </sc-if>
         </div>
         <a href="https://www.youtube.com/playlist?list=PLGMAVyasCSnU" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 30px;border-radius:999px;background:#e04a3a;color:#ffffff;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(224,74,58,0.25)"><span aria-hidden="true">▶</span>{{t.videoBtn}}</a>
       </div>
@@ -1003,7 +1021,7 @@ a.navlink:hover::after{transform:scaleX(1)}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { lang: 'ko', faq: 0, cat: 'all', ov: {}, draft: {}, edit: false, canEdit: false, dbOk: false, saveErr: false, lb: -1, doneMsg: '', doneOk: true, dep: 'exercise', showTop: false, showBot: true, zoom: 1, topAlt: false, botAlt: false, galOpen: false, siteEdit: false, siteTab: 'text', site: {}, siteDraft: {}, siteMsg: '', siteMsgOk: true };
+    this.state = { lang: 'ko', faq: 0, cat: 'all', ov: {}, draft: {}, edit: false, canEdit: false, dbOk: false, saveErr: false, lb: -1, doneMsg: '', doneOk: true, dep: 'exercise', showTop: false, showBot: true, zoom: 1, topAlt: false, botAlt: false, galOpen: false, vidPlay: false, vidPlayG: false, siteEdit: false, siteTab: 'text', site: {}, siteDraft: {}, siteMsg: '', siteMsgOk: true };
   }
   async componentDidMount() {
     this.onKey = (e) => {
@@ -1368,6 +1386,7 @@ class Component extends DCLogic {
       videoTitle: pick('센터 영상', 'Center videos'),
       videoSub: pick('생일잔치와 봄 소풍, 행복 다방, 선생님들의 공연까지. 센터의 즐거운 하루를 영상으로 만나 보세요.', 'Birthday parties, spring picnics, our café afternoons and a performance by our staff. See a day at the center on video.'),
       videoHint: pick('재생 목록에 영상 6편이 있습니다. 화면 오른쪽 위 목록 버튼을 누르면 다른 영상을 고를 수 있습니다.', 'This playlist has 6 videos. Use the list button at the top right of the player to choose another one.'),
+      videoPlay: pick('눌러서 센터 영상 보기', 'Tap to watch our center videos'),
       videoBtn: pick('유튜브에서 전체 영상 보기', 'Watch all videos on YouTube'),
       galBackText: '',
       gallerySub: pick('운동, 식사, 생일잔치, 공연까지. 최근 사진으로 센터의 분위기를 보여 드립니다.', 'Exercise, meals, birthday parties and performances. Recent photos show what the center is really like.'),
@@ -1904,6 +1923,10 @@ class Component extends DCLogic {
         } catch (err) {}
       },
       galOpen: !!this.state.galOpen,
+      vidPlay: !!this.state.vidPlay,
+      vidPlayG: !!this.state.vidPlayG,
+      vidGo: () => this.setState({ vidPlay: true }),
+      vidGoG: () => this.setState({ vidPlayG: true }),
       galBack: pick('← 홈으로 돌아가기', '← Back to home'),
       closeGal: () => this.closeGal(),
       topAria: pick('맨 위로', 'Back to top'),
