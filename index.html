@@ -630,6 +630,21 @@ a.navlink:hover::after{transform:scaleX(1)}
     </div>
   </div>
 
+  <!-- VIDEOS -->
+  <div id="videos" style="background:linear-gradient(180deg,#f3f8ff 0%,#fffaf2 100%)">
+    <div style="max-width:1120px;margin:0 auto;padding:96px 24px">
+      <h2 class="ttl" style="margin:0 0 16px;text-align:center;font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:900;letter-spacing:-0.02em">{{t.videoTitle}}</h2>
+      <p style="margin:0 auto 40px;max-width:700px;text-align:center;font-size:19px;color:#424245;word-break:keep-all">{{t.videoSub}}</p>
+      <div class="reveal" style="position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(37,99,201,0.18)">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=PLGMAVyasCSnU" title="{{t.videoTitle}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+      </div>
+      <p style="margin:20px auto 28px;max-width:700px;text-align:center;font-size:17px;color:#55555a;word-break:keep-all">{{t.videoHint}}</p>
+      <div style="text-align:center">
+        <a href="https://www.youtube.com/playlist?list=PLGMAVyasCSnU" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 30px;border-radius:999px;background:#e04a3a;color:#ffffff;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(224,74,58,0.25)"><span aria-hidden="true">▶</span>{{t.videoBtn}}</a>
+      </div>
+    </div>
+  </div>
+
   <!-- EVENTS CALENDAR -->
   <div id="events" style="background:linear-gradient(180deg,#eaf2ff 0%,#fffaf2 100%)">
     <div style="max-width:1120px;margin:0 auto;padding:96px 24px">
@@ -690,6 +705,14 @@ a.navlink:hover::after{transform:scaleX(1)}
     <div style="max-width:1120px;margin:0 auto;padding:56px 24px 96px;zoom:{{zoomVal}}">
       <h2 class="ttl" style="margin:0 0 16px;text-align:center;font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:900;letter-spacing:-0.02em">{{t.galleryTitle}}</h2>
       <p style="margin:0 auto 48px;max-width:660px;text-align:center;font-size:19px;color:#424245">{{t.gallerySub}}</p>
+      <div style="margin:0 auto 56px;max-width:900px;background:#ffffff;border:2px solid #d3e2f7;border-radius:28px;padding:28px 24px 32px;box-shadow:0 10px 26px rgba(37,99,201,0.08);text-align:center">
+        <h3 style="margin:0 0 8px;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-0.02em">{{t.videoTitle}}</h3>
+        <p style="margin:0 0 20px;font-size:17px;color:#55555a;word-break:keep-all">{{t.videoHint}}</p>
+        <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;margin:0 0 22px">
+          <iframe src="https://www.youtube.com/embed/videoseries?list=PLGMAVyasCSnU" title="{{t.videoTitle}}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+        </div>
+        <a href="https://www.youtube.com/playlist?list=PLGMAVyasCSnU" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 30px;border-radius:999px;background:#e04a3a;color:#ffffff;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(224,74,58,0.25)"><span aria-hidden="true">▶</span>{{t.videoBtn}}</a>
+      </div>
       <sc-if value="{{canEdit}}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:0 0 24px">
           <button onClick="{{toggleEdit}}" style="cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:0;background:#2563c9;color:#ffffff">{{editLabel}}</button>
@@ -1342,6 +1365,10 @@ class Component extends DCLogic {
       videoPlaceholder: pick('[경영진 인터뷰 영상 자리 — YouTube 영상을 여기에 삽입합니다]', '[Leadership interview video — a YouTube video will be embedded here]'),
       staffNote: pick('직원 소개 (이름, 직책, 사진)는 다음 단계에서 추가합니다.', 'Staff introductions (name, role, photo) will be added in the next step.'),
       galleryTitle: pick('갤러리', 'Gallery'),
+      videoTitle: pick('센터 영상', 'Center videos'),
+      videoSub: pick('생일잔치와 봄 소풍, 행복 다방, 선생님들의 공연까지. 센터의 즐거운 하루를 영상으로 만나 보세요.', 'Birthday parties, spring picnics, our café afternoons and a performance by our staff. See a day at the center on video.'),
+      videoHint: pick('재생 목록에 영상 6편이 있습니다. 화면 오른쪽 위 목록 버튼을 누르면 다른 영상을 고를 수 있습니다.', 'This playlist has 6 videos. Use the list button at the top right of the player to choose another one.'),
+      videoBtn: pick('유튜브에서 전체 영상 보기', 'Watch all videos on YouTube'),
       galBackText: '',
       gallerySub: pick('운동, 식사, 생일잔치, 공연까지. 최근 사진으로 센터의 분위기를 보여 드립니다.', 'Exercise, meals, birthday parties and performances. Recent photos show what the center is really like.'),
       contactTitle: pick('상담 문의', 'Get in touch'),
@@ -1424,6 +1451,7 @@ class Component extends DCLogic {
       { href: t.telHref, title: pick('전화 상담', 'Call us'), note: C.phone },
       { href: '#services', title: pick('이용 자격과 비용', 'Eligibility and cost'), note: pick('메디케이드 · SSI · CCSP', 'Medicaid · SSI · CCSP') },
       { href: '#contact', title: pick('오시는 길', 'Find us'), note: C.addr2 },
+      { href: '#videos', title: pick('센터 영상', 'Center videos'), note: pick('유튜브로 보는 센터의 하루', 'A day at the center on YouTube') },
       { href: '#top', title: pick('사진 갤러리', 'Photo gallery'), note: pick('센터의 모습을 사진으로', 'See the center in photos'), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openGal(); } }
     ];
     quick.forEach((x, i) => { x.c = ['#2563c9', '#1f9d6b', '#e04a3a', '#c07f00', '#2563c9'][i % 5]; });
