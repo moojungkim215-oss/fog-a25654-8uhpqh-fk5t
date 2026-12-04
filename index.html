@@ -395,6 +395,8 @@ a.navlink:hover::after{transform:scaleX(1)}
 .lift:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(37,99,201,0.16)}
 @supports (animation-timeline: view()){.reveal{animation:revealUp linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @media (prefers-reduced-motion: reduce){[style*="animation"],.reveal,.gtext,.mtrack,.blob,.ttl::after,.cta:hover{animation:none !important}.lift,.chip,a.navlink::after{transition:none}}
+@media (max-width:1023px){.qrfloat{display:none !important}}
+@media print{.qrfloat{display:none !important}}
 </style>
 </helmet>
 
@@ -818,6 +820,16 @@ a.navlink:hover::after{transform:scaleX(1)}
       </sc-for>
     </div>
   </div>
+  </sc-if>
+
+  <!-- QR FLOAT -->
+  <sc-if value="{{qrFloatShow}}" hint-placeholder-val="{{ false }}">
+    <div class="qrfloat" style="position:fixed;right:20px;bottom:150px;z-index:890;width:150px;background:#ffffff;border:1px solid #e5e5ea;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.14);padding:12px 12px 10px;text-align:center">
+      <button type="button" onClick="{{qrHide}}" aria-label="{{t.qrClose}}" style="position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:999px;border:1px solid #d2d2d7;background:#ffffff;color:#424245;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.12)">×</button>
+      <img src="images/qr_firstonegroup.png" alt="{{t.qrAlt}}" width="126" height="126" style="width:126px;height:126px;display:block;margin:0 auto">
+      <div style="margin-top:6px;font-size:15px;font-weight:800;color:#1d1d1f;word-break:keep-all">{{t.qrTitle}}</div>
+      <div style="font-size:12px;color:#6e6e73;word-break:keep-all;line-height:1.35">{{t.qrFloatSub}}</div>
+    </div>
   </sc-if>
 
   <!-- BACK TO TOP -->
@@ -1403,6 +1415,8 @@ class Component extends DCLogic {
       videoPlay: pick('눌러서 센터 영상 보기', 'Tap to watch our center videos'),
       qrTitle: pick('휴대폰으로 보기', 'View on your phone'),
       qrSub: pick('휴대폰 카메라로 이 네모를 비추고, 화면에 나오는 노란 글씨를 누르시면 홈페이지가 열립니다.', 'Point your phone camera at this code and tap the link that appears to open our website.'),
+      qrClose: pick('QR 닫기', 'Close QR'),
+      qrFloatSub: pick('휴대폰 카메라로 비추세요', 'Scan with your phone camera'),
       qrAlt: pick('홈페이지 QR 코드', 'QR code for our website'),
       videoBtn: pick('유튜브에서 전체 영상 보기', 'Watch all videos on YouTube'),
       galBackText: '',
@@ -1919,6 +1933,8 @@ class Component extends DCLogic {
       backup: () => this.siteBackup(),
       backupShow: !!this.state.backupShow,
       backupText: this.state.backupText || '',
+      qrFloatShow: !this.state.qrOff && !this.state.galOpen && this.state.lb < 0 && !this.state.siteEdit,
+      qrHide: () => this.setState({ qrOff: true }),
       showTop: !!this.state.showTop && this.state.lb < 0,
       showBot: !!this.state.showBot && this.state.lb < 0,
       zoomVal: String(this.state.zoom || 1),
