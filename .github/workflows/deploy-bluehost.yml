@@ -24,6 +24,9 @@ jobs:
         run: echo "FTP 비밀 설정이 아직 없어서 업로드를 건너뜁니다."
       - uses: actions/checkout@v4
         if: env.FTP_SERVER != ''
+      - name: 새 버전 표시 넣기
+        if: env.FTP_SERVER != ''
+        run: sed -i "s/__SITE_VER__/${GITHUB_SHA}/g" index.html
       - name: Bluehost로 업로드
         if: env.FTP_SERVER != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
