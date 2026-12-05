@@ -1253,6 +1253,14 @@ class Component extends DCLogic {
     this.setState({ galOpen: true, showTop: false, showBot: true });
     try { document.body.style.overflow = 'hidden'; } catch (err) {}
   }
+  openVids() {
+    let mob = false;
+    try { mob = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1100); } catch (err) {}
+    const url = mob ? 'https://www.youtube.com/playlist?list=PLNzIrDPKBwwU' : 'https://www.youtube.com/watch?v=P-UoQFrkqoc&list=PLNzIrDPKBwwU&index=1';
+    if (mob) { location.href = url; return; }
+    try { window.open(url, '_blank', 'noopener'); } catch (err) { location.href = url; }
+  }
+
   closeGal() {
     this.setState({ galOpen: false, lb: -1, edit: false, showTop: false, showBot: true });
     try { document.body.style.overflow = ''; } catch (err) {}
@@ -1925,8 +1933,8 @@ class Component extends DCLogic {
       galOpen: !!this.state.galOpen,
       vidPlay: !!this.state.vidPlay,
       vidPlayG: !!this.state.vidPlayG,
-      vidGo: () => { try { window.open('https://www.youtube.com/watch?v=P-UoQFrkqoc&list=PLNzIrDPKBwwU&index=1', '_blank', 'noopener'); } catch (err) { location.href = 'https://www.youtube.com/watch?v=P-UoQFrkqoc&list=PLNzIrDPKBwwU&index=1'; } },
-      vidGoG: () => { try { window.open('https://www.youtube.com/watch?v=P-UoQFrkqoc&list=PLNzIrDPKBwwU&index=1', '_blank', 'noopener'); } catch (err) { location.href = 'https://www.youtube.com/watch?v=P-UoQFrkqoc&list=PLNzIrDPKBwwU&index=1'; } },
+      vidGo: () => this.openVids(),
+      vidGoG: () => this.openVids(),
       galBack: pick('← 홈으로 돌아가기', '← Back to home'),
       closeGal: () => this.closeGal(),
       topAria: pick('맨 위로', 'Back to top'),
