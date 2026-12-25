@@ -787,7 +787,7 @@ a.navlink:hover::after{transform:scaleX(1)}
           <div class="reveal lift" onClick="{{g.open}}" style="cursor:{{g.cur}};position:relative;overflow:hidden;height:{{g.h}};border-radius:24px;background:#f0f0f3;display:flex;align-items:flex-end;padding:{{g.pad}};box-sizing:border-box;font-size:17px;font-weight:500;color:{{g.labelColor}}">
             <sc-if value="{{g.edit}}" hint-placeholder-val="{{ false }}">
               <div style="width:100%;background:#ffffff;color:#1d1d1f">
-                <img src="{{g.img}}" alt="" style="display:block;width:100%;height:170px;object-fit:cover;object-position:{{g.pos}};opacity:{{g.op}}">
+                <img src="{{g.th}}" alt="" style="display:block;width:100%;height:170px;object-fit:cover;object-position:{{g.pos}};opacity:{{g.op}}">
                 <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
                   <label style="display:block;font-size:12px;font-weight:700;color:#6e6e73">한국어 설명
                     <input value="{{g.koVal}}" onChange="{{g.onKo}}" onBlur="{{g.commit}}" style="display:block;margin-top:4px;font-family:inherit;font-size:16px;font-weight:500;padding:9px 10px;border:1px solid #d2d2d7;border-radius:10px;width:100%;box-sizing:border-box;color:#1d1d1f;background:#ffffff">
@@ -813,7 +813,7 @@ a.navlink:hover::after{transform:scaleX(1)}
             </sc-if>
             <sc-if value="{{g.view}}" hint-placeholder-val="{{ true }}">
             <sc-if value="{{g.hasImg}}" hint-placeholder-val="{{ false }}">
-              <img src="{{g.img}}" alt="{{g.label}}" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:{{g.pos}}" loading="lazy">
+              <img src="{{g.th}}" alt="{{g.label}}" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:{{g.pos}}" loading="lazy">
               <div aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(0,0,0,0.55),rgba(0,0,0,0) 55%)"></div>
             </sc-if>
             <span style="position:relative">{{g.label}}</span>
@@ -1757,13 +1757,119 @@ class Component extends DCLogic {
       { cat: 'event', grp: 'special', label: { ko: '윷놀이 한마당', en: 'Yut game' }, img: B('5946359b491440e99514ff0e41cae6b5'), pos: '45% 45%' },
       { cat: 'event', grp: 'special', label: { ko: '행사 인사 말씀', en: 'Opening remarks at an event' }, img: B('a805e0da8bd0c5dcaf4cf146ab9e4280'), pos: '35% 35%' }
     ];
-    const base = allTiles.concat(newTiles).concat(extraTiles).map((g) => {
+    const xmas26Tiles = [
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/ef36c172009d409e65953abe2b4937d9.jpg', th: 'images/x26/t/ef36c172009d409e65953abe2b4937d9.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/3449696e39319ae697b43affa3c64a45.jpg', th: 'images/x26/t/3449696e39319ae697b43affa3c64a45.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/fb3f6c19cfd0232ba4733ca6d2fb54c8.jpg', th: 'images/x26/t/fb3f6c19cfd0232ba4733ca6d2fb54c8.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/a4b48f811bbf9913c7b75ef6a109d218.jpg', th: 'images/x26/t/a4b48f811bbf9913c7b75ef6a109d218.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/8f0e2180d78105bcf9a55fd54a993f9a.jpg', th: 'images/x26/t/8f0e2180d78105bcf9a55fd54a993f9a.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/b7e3f77b104419d40fd72293bed22d3e.jpg', th: 'images/x26/t/b7e3f77b104419d40fd72293bed22d3e.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/8fcfc4542ec0eeb0d1ec83bd1646c141.jpg', th: 'images/x26/t/8fcfc4542ec0eeb0d1ec83bd1646c141.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/e9d0396743d4c2c8aee47b3fc990d653.jpg', th: 'images/x26/t/e9d0396743d4c2c8aee47b3fc990d653.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/2dd031fbf56591fe0ecc10f3ccfb09ac.jpg', th: 'images/x26/t/2dd031fbf56591fe0ecc10f3ccfb09ac.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/17e8a500760719ffe79677181f306d00.jpg', th: 'images/x26/t/17e8a500760719ffe79677181f306d00.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/31ba633c77ba90f3f5feb78f40155257.jpg', th: 'images/x26/t/31ba633c77ba90f3f5feb78f40155257.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/2c6835ebbb022773dcc1c7a0f823b82a.jpg', th: 'images/x26/t/2c6835ebbb022773dcc1c7a0f823b82a.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/1d6b2b2fd197761cfadfd966bf76b2b2.jpg', th: 'images/x26/t/1d6b2b2fd197761cfadfd966bf76b2b2.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/0311f7067fe895411a4de796c83809d0.jpg', th: 'images/x26/t/0311f7067fe895411a4de796c83809d0.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/6e353433da5a369c74430ebde2d469b0.jpg', th: 'images/x26/t/6e353433da5a369c74430ebde2d469b0.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/3c122442c56188f6b22851e9ad1f7485.jpg', th: 'images/x26/t/3c122442c56188f6b22851e9ad1f7485.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/2eeb059a6881dfd387abdfbcb1a1943f.jpg', th: 'images/x26/t/2eeb059a6881dfd387abdfbcb1a1943f.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/13d0f1c47435a53e5c0e117d37347377.jpg', th: 'images/x26/t/13d0f1c47435a53e5c0e117d37347377.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/1e26f706c57b39240f01e8d175db0092.jpg', th: 'images/x26/t/1e26f706c57b39240f01e8d175db0092.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/bd0f3265fa9c10607e608e35271b1c1b.jpg', th: 'images/x26/t/bd0f3265fa9c10607e608e35271b1c1b.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/af5e0fae9267316fb6b86109cb8a1080.jpg', th: 'images/x26/t/af5e0fae9267316fb6b86109cb8a1080.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/cd78793fccae1423ed5748ef0d97a4b5.jpg', th: 'images/x26/t/cd78793fccae1423ed5748ef0d97a4b5.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/4fddd312ce1ea4d9b9e49a540554f41c.jpg', th: 'images/x26/t/4fddd312ce1ea4d9b9e49a540554f41c.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/2f99879dfbc17510983d9494dab5edbb.jpg', th: 'images/x26/t/2f99879dfbc17510983d9494dab5edbb.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/871ab68df7cf69aa427aaaceb19bdb47.jpg', th: 'images/x26/t/871ab68df7cf69aa427aaaceb19bdb47.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/9b77244aa7f473562eb79e9447ec757b.jpg', th: 'images/x26/t/9b77244aa7f473562eb79e9447ec757b.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/2781c2253dc86d541e0dda2c4fa5da62.jpg', th: 'images/x26/t/2781c2253dc86d541e0dda2c4fa5da62.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/c4fc4facc761787268b87de058318748.jpg', th: 'images/x26/t/c4fc4facc761787268b87de058318748.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/10eb5d6d0ea5f3c8919308bf3ba98120.jpg', th: 'images/x26/t/10eb5d6d0ea5f3c8919308bf3ba98120.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/a0008a8da28406803e67523e06d9aec4.jpg', th: 'images/x26/t/a0008a8da28406803e67523e06d9aec4.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/9b7034aa9a8df797a8e7ebb18a01fef3.jpg', th: 'images/x26/t/9b7034aa9a8df797a8e7ebb18a01fef3.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/bcfd892e27f6abb91ec6233df6370a7b.jpg', th: 'images/x26/t/bcfd892e27f6abb91ec6233df6370a7b.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/638a5d80d616e556f5380a2a70b2ff99.jpg', th: 'images/x26/t/638a5d80d616e556f5380a2a70b2ff99.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/97289ea825f11b9d7fce7b4682ca751f.jpg', th: 'images/x26/t/97289ea825f11b9d7fce7b4682ca751f.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/8ef00d02d1bb5b5054be31d765be993c.jpg', th: 'images/x26/t/8ef00d02d1bb5b5054be31d765be993c.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/34b338475192fbb5519dea146bbb5db6.jpg', th: 'images/x26/t/34b338475192fbb5519dea146bbb5db6.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/d5ace3dbb93badd51bab0d5026788ecf.jpg', th: 'images/x26/t/d5ace3dbb93badd51bab0d5026788ecf.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/8dfd6dbd8517c7b51dbd21794cad05d6.jpg', th: 'images/x26/t/8dfd6dbd8517c7b51dbd21794cad05d6.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '다 함께 크리스마스', en: 'Christmas together' }, img: 'images/x26/85465f93fbcf1cf3b190637d8ca7e349.jpg', th: 'images/x26/t/85465f93fbcf1cf3b190637d8ca7e349.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/841a9fa6b3976daafac3ea82cc6aca27.jpg', th: 'images/x26/t/841a9fa6b3976daafac3ea82cc6aca27.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/df265b334afb844b381098e7d47494aa.jpg', th: 'images/x26/t/df265b334afb844b381098e7d47494aa.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/31af41c2953439dcbee1e30c77c3adaa.jpg', th: 'images/x26/t/31af41c2953439dcbee1e30c77c3adaa.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '산타와 함께', en: 'With Santa' }, img: 'images/x26/3cf123fb80fa0082eec2baf5d4a0f644.jpg', th: 'images/x26/t/3cf123fb80fa0082eec2baf5d4a0f644.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 트리 앞에서', en: 'By the Christmas tree' }, img: 'images/x26/2dc408f680dc7bbd5464b04fff1fc035.jpg', th: 'images/x26/t/2dc408f680dc7bbd5464b04fff1fc035.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 트리 앞에서', en: 'By the Christmas tree' }, img: 'images/x26/655733334a25d005a06bb1912a2e188f.jpg', th: 'images/x26/t/655733334a25d005a06bb1912a2e188f.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '다 함께 크리스마스', en: 'Christmas together' }, img: 'images/x26/ec8091892d70d4d2bff5f9d7589dcf43.jpg', th: 'images/x26/t/ec8091892d70d4d2bff5f9d7589dcf43.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '다 함께 크리스마스', en: 'Christmas together' }, img: 'images/x26/94510c17de15cdd5cad13233b7e8167e.jpg', th: 'images/x26/t/94510c17de15cdd5cad13233b7e8167e.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/bf88c69686c024dd4d4ad9b339bf4a3b.jpg', th: 'images/x26/t/bf88c69686c024dd4d4ad9b339bf4a3b.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/149670b3f65dd75b9effd86d39a18725.jpg', th: 'images/x26/t/149670b3f65dd75b9effd86d39a18725.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 트리 앞에서', en: 'By the Christmas tree' }, img: 'images/x26/b83884d77ba4c5efd7bd9298117821b7.jpg', th: 'images/x26/t/b83884d77ba4c5efd7bd9298117821b7.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/225ea99fd117ee32448b32a4f4166890.jpg', th: 'images/x26/t/225ea99fd117ee32448b32a4f4166890.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 트리 앞에서', en: 'By the Christmas tree' }, img: 'images/x26/e39ca35549b2d9f3a960fa0d2e52891f.jpg', th: 'images/x26/t/e39ca35549b2d9f3a960fa0d2e52891f.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 트리 앞에서', en: 'By the Christmas tree' }, img: 'images/x26/57470d403e4df76ad79243ef0b229db9.jpg', th: 'images/x26/t/57470d403e4df76ad79243ef0b229db9.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/55963a6195b3c0e313ab3156255c8bf8.jpg', th: 'images/x26/t/55963a6195b3c0e313ab3156255c8bf8.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/6d15aa6062f049b8611bc1f46205d424.jpg', th: 'images/x26/t/6d15aa6062f049b8611bc1f46205d424.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 트리 앞에서', en: 'By the Christmas tree' }, img: 'images/x26/feb9b54b4846a09b1dcec0f11d744338.jpg', th: 'images/x26/t/feb9b54b4846a09b1dcec0f11d744338.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/be520e2a078c52b1e1c2003a8f0bab31.jpg', th: 'images/x26/t/be520e2a078c52b1e1c2003a8f0bab31.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/7b8248f68d375139a917e80d01887265.jpg', th: 'images/x26/t/7b8248f68d375139a917e80d01887265.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/57f65751714890efe40c541ecce6c57d.jpg', th: 'images/x26/t/57f65751714890efe40c541ecce6c57d.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/255c3b2be7af59784144bae6e00b9821.jpg', th: 'images/x26/t/255c3b2be7af59784144bae6e00b9821.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/cb64be928e3152b7ffd271cab134cf13.jpg', th: 'images/x26/t/cb64be928e3152b7ffd271cab134cf13.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 트리 앞에서', en: 'By the Christmas tree' }, img: 'images/x26/aff445dec88698b39fd1dcf04dc4d5b0.jpg', th: 'images/x26/t/aff445dec88698b39fd1dcf04dc4d5b0.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/c41e114772f249a6c1ebaca6747022fb.jpg', th: 'images/x26/t/c41e114772f249a6c1ebaca6747022fb.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/0fcc2a4c56b0ebafba6765824a6917b3.jpg', th: 'images/x26/t/0fcc2a4c56b0ebafba6765824a6917b3.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/3b279899961016b79e325058bc99ae4f.jpg', th: 'images/x26/t/3b279899961016b79e325058bc99ae4f.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/d615724d9a37c2664fd55e8a8842a20c.jpg', th: 'images/x26/t/d615724d9a37c2664fd55e8a8842a20c.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/30799a5c106bf1248544c300e7d80a55.jpg', th: 'images/x26/t/30799a5c106bf1248544c300e7d80a55.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/b0ede91fb93c0b2766c5385627da3f26.jpg', th: 'images/x26/t/b0ede91fb93c0b2766c5385627da3f26.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/340fcc4a232de78aa1c4be1f502ab47d.jpg', th: 'images/x26/t/340fcc4a232de78aa1c4be1f502ab47d.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/ca1d084201c800e3fd68fc8a19676682.jpg', th: 'images/x26/t/ca1d084201c800e3fd68fc8a19676682.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/3617e3cd7565971ab06e355546991247.jpg', th: 'images/x26/t/3617e3cd7565971ab06e355546991247.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/c31f838d33aea94111b02bb31fe982a4.jpg', th: 'images/x26/t/c31f838d33aea94111b02bb31fe982a4.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/53c86bffa966f2d8299cea42f07de3d9.jpg', th: 'images/x26/t/53c86bffa966f2d8299cea42f07de3d9.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/c63a2f390ddfc14ae67f90647a2a62e1.jpg', th: 'images/x26/t/c63a2f390ddfc14ae67f90647a2a62e1.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/594f9ab0239200ea72175150511e6b57.jpg', th: 'images/x26/t/594f9ab0239200ea72175150511e6b57.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/36dbfb776f790b2289f3fbfb7df324a8.jpg', th: 'images/x26/t/36dbfb776f790b2289f3fbfb7df324a8.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/11b105531b62b07b7cadb777394f9a71.jpg', th: 'images/x26/t/11b105531b62b07b7cadb777394f9a71.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/25aad3b0258dabe47a12eb65b7e34821.jpg', th: 'images/x26/t/25aad3b0258dabe47a12eb65b7e34821.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/a142d57baa302401e06e7176014e2a3e.jpg', th: 'images/x26/t/a142d57baa302401e06e7176014e2a3e.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/e32d0175930d86f0e0def656914a9bd3.jpg', th: 'images/x26/t/e32d0175930d86f0e0def656914a9bd3.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/5c6f99d621473d1966e8dc5c6d1e989d.jpg', th: 'images/x26/t/5c6f99d621473d1966e8dc5c6d1e989d.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/9e3c2f21c989250d237490e9aec83a15.jpg', th: 'images/x26/t/9e3c2f21c989250d237490e9aec83a15.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/b4cb1f6adaecc0dbe9c8a9a3e4ada8b9.jpg', th: 'images/x26/t/b4cb1f6adaecc0dbe9c8a9a3e4ada8b9.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/7ee74bfa718316a4264c67312cd42d7f.jpg', th: 'images/x26/t/7ee74bfa718316a4264c67312cd42d7f.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/86487612d11159191a9e1e6c2686871b.jpg', th: 'images/x26/t/86487612d11159191a9e1e6c2686871b.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/fdbd1453c4adfd8e59295566d05979ce.jpg', th: 'images/x26/t/fdbd1453c4adfd8e59295566d05979ce.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/3d1ec8abdf9340909ddcab60a1e5422f.jpg', th: 'images/x26/t/3d1ec8abdf9340909ddcab60a1e5422f.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/bdf3cde44fbb94f0c91a94f706c8b070.jpg', th: 'images/x26/t/bdf3cde44fbb94f0c91a94f706c8b070.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/c9eadd71d981023d8913ee03ddd6ed83.jpg', th: 'images/x26/t/c9eadd71d981023d8913ee03ddd6ed83.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/7689a2b1d99336a19791801a75ae0544.jpg', th: 'images/x26/t/7689a2b1d99336a19791801a75ae0544.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/b0579849e1171c9fd4f7458fd2d149ca.jpg', th: 'images/x26/t/b0579849e1171c9fd4f7458fd2d149ca.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/e2e0eb07a636f2901b6f5c45abb70215.jpg', th: 'images/x26/t/e2e0eb07a636f2901b6f5c45abb70215.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/b5f371ce9f532e59ef1f88e4f5e9451d.jpg', th: 'images/x26/t/b5f371ce9f532e59ef1f88e4f5e9451d.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/fcca6a537a648b4efeb02bd5523bfd6e.jpg', th: 'images/x26/t/fcca6a537a648b4efeb02bd5523bfd6e.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/932f48e697421d11ef81f82fe8f2be7d.jpg', th: 'images/x26/t/932f48e697421d11ef81f82fe8f2be7d.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/5b3e8d81204c301383e44600990b04da.jpg', th: 'images/x26/t/5b3e8d81204c301383e44600990b04da.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/8b5ceb5c5cec1b1b224c7d39f94cd74c.jpg', th: 'images/x26/t/8b5ceb5c5cec1b1b224c7d39f94cd74c.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/4ec44820b97e835a5cc1c267cb0ff752.jpg', th: 'images/x26/t/4ec44820b97e835a5cc1c267cb0ff752.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 기념사진', en: 'Christmas portrait' }, img: 'images/x26/951db532433754f642ccebcd41d8e974.jpg', th: 'images/x26/t/951db532433754f642ccebcd41d8e974.jpg', pos: '50% 30%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 행사 노래', en: 'Singing at the Christmas party' }, img: 'images/x26/0dd285f5f8cf291cf1c1422c619776be.jpg', th: 'images/x26/t/0dd285f5f8cf291cf1c1422c619776be.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 행사 노래', en: 'Singing at the Christmas party' }, img: 'images/x26/1e7a12df32a007a889111a1f5ee3008d.jpg', th: 'images/x26/t/1e7a12df32a007a889111a1f5ee3008d.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 행사 한복 공연', en: 'Hanbok performance' }, img: 'images/x26/cfcf64ac4e61c0b8b7aebd023eb198cc.jpg', th: 'images/x26/t/cfcf64ac4e61c0b8b7aebd023eb198cc.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 행사 공연 팀', en: 'Performance team' }, img: 'images/x26/c7d2cc2eae744757fe374646d617ff09.jpg', th: 'images/x26/t/c7d2cc2eae744757fe374646d617ff09.jpg', pos: '50% 50%' },
+      { cat: 'event', grp: 'xmas26', label: { ko: '크리스마스 장구 공연 팀', en: 'Janggu drum team' }, img: 'images/x26/aee0f14d8e127056f680f1fc6a569028.jpg', th: 'images/x26/t/aee0f14d8e127056f680f1fc6a569028.jpg', pos: '50% 50%' }
+    ];
+    const base = allTiles.concat(newTiles).concat(xmas26Tiles).concat(extraTiles).map((g) => {
       const id = g.img.split('/').pop();
       const o = ov[id] || {};
       this.baseKo = this.baseKo || {};
       this.baseKo[id] = g.label.ko;
       const koV = o.ko || g.label.ko;
-      return { img: g.img, pos: g.pos, id, grp: g.grp, cat: o.cat || g.cat, ko: koV, en: o.enStale ? koV : (o.en || g.label.en), stale: !!o.enStale, hidden: !!o.hidden };
+      return { img: g.img, th: g.th, pos: g.pos, id, grp: g.grp, cat: o.cat || g.cat, ko: koV, en: o.enStale ? koV : (o.en || g.label.en), stale: !!o.enStale, hidden: !!o.hidden };
     });
     const GD = {
       cafe: { cat: 'program', o: 1, ko: '행복다방', en: 'Happiness Cafe' },
@@ -1771,6 +1877,7 @@ class Component extends DCLogic {
       classes: { cat: 'program', o: 3, ko: '교실과 게임', en: 'Classes and games' },
       perform: { cat: 'program', o: 4, ko: '공연', en: 'Performances' },
       newyear: { cat: 'event', o: 1, ko: '새해와 설날', en: 'New Year and Seollal' },
+      xmas26: { cat: 'event', o: 0, ko: '2026년 크리스마스', en: 'Christmas 2026' },
       xmas: { cat: 'event', o: 2, ko: '크리스마스', en: 'Christmas' },
       special: { cat: 'event', o: 3, ko: '기념일과 즐거운 행사', en: 'Special days and events' },
       opening: { cat: 'olympic', o: 1, ko: '개회식', en: 'Opening ceremony' },
@@ -1790,6 +1897,7 @@ class Component extends DCLogic {
       return {
         gid: gidOf(g),
         img: g.img,
+        th: g.th || g.img,
         pos: g.pos,
         label: en ? g.en : g.ko,
         cur: editing ? 'default' : 'zoom-in',
