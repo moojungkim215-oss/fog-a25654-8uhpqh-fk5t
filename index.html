@@ -1277,7 +1277,7 @@ class Component extends DCLogic {
   openVids() {
     let mob = false;
     try { mob = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1100); } catch (err) {}
-    const url = mob ? 'https://www.youtube.com/playlist?list=PLNzIrDPKBwwU' : 'https://www.youtube.com/watch?v=P-UoQFrkqoc&list=PLNzIrDPKBwwU&index=1';
+    const url = mob ? 'https://www.youtube.com/playlist?list=PLNzIrDPKBwwU' : 'https://www.youtube.com/watch?v=mllJW5zRaGs&list=PLNzIrDPKBwwU&index=1';
     if (mob) { location.href = url; return; }
     try { window.open(url, '_blank', 'noopener'); } catch (err) { location.href = url; }
   }
