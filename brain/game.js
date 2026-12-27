@@ -20,9 +20,8 @@ const src = n => urls[n] ||= svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" xml
 const img = (n, c = '', alt = '') => `<img class="${c}" src="${src(n)}" alt="${alt}" draggable="false">`;
 
 // ---------- 소리
-let ac, sound = true;
-try { sound = localStorage.getItem('sound') !== '0'; } catch {}
-const tone = (f, t = 0, len = .5, v = .16) => { if (!sound) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t; o.frequency.value = f; g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.001, s + len); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + len); } catch {} };
+let ac;
+const tone = (f, t = 0, len = .5, v = .16) => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t; o.frequency.value = f; g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.001, s + len); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + len); } catch {} };
 const ding = () => { tone(880); tone(1175, .16); tone(1760, .32, .9); }, pip = () => tone(990, 0, .25, .12), low = () => tone(240, 0, .22, .1);
 
 // ---------- 두 손가락으로 크게 보기. panes가 둘이면 함께 움직입니다.
@@ -236,7 +235,6 @@ $('#mg').innerHTML = JAN.map((j, i) => `<button data-h="jan-${i + 1}"><img class
 $('#lv').innerHTML = LV.map((l, i) => `<button data-h="lv-${i}" style="--c:${COL[i]}"><div><b>${l}</b>${LVD[i]}</div><i>${STAR[i]}</i></button>`).join('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-h],[data-g]'); if (b) location.hash = b.dataset.h || 'g-' + location.hash.slice(4) + '-' + b.dataset.g; });
 $('#pback').onclick = () => location.hash = ''; $('#back').onclick = () => location.hash = S?.home ?? '';
-const sl = () => $('#snd').textContent = sound ? '소리 켬' : '소리 끔'; sl(); $('#snd').onclick = () => { sound = !sound; sl(); try { localStorage.setItem('sound', sound ? '1' : '0'); } catch {} pip(); };
 $('#site').hidden = !/firstonegroup|github\.io|127\.0/.test(location.hostname);
 addEventListener('hashchange', () => route()); route();
 window.__game = { get S() { return S; }, make, JAN }; // 점검용
