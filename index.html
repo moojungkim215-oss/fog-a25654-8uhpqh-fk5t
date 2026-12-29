@@ -1590,7 +1590,7 @@ const monthGames = [
       { href: '#services', label: pick('서비스', 'Services') },
       { href: '#homecare', label: pick('홈케어', 'Home care') },
       { href: '#brain', label: pick('두뇌 게임방', 'Brain games') },
-      { href: '#month', label: pick('이달의 게임', 'This month') },
+      window.__FOGAPP ? { href: '#month', label: pick('이달의 게임', 'This month') } : { href: '#install', label: pick('앱 설치', 'Get the app') },
       { href: '#events', label: pick('소식', 'News') },
       { href: '#top', label: pick('갤러리', 'Gallery'), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openGal(); } },
       { href: '#contact', label: pick('문의', 'Contact') }
