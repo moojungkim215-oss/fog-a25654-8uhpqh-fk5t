@@ -375,17 +375,26 @@ try { window.__dcHostRuntime = true; } catch (e) {}
 })();
 </script>
 <link rel="apple-touch-icon" href="app/icon-180.png">
+<link rel="manifest" href="app/manifest.json">
+<meta name="apple-mobile-web-app-title" content="행복센터">
 <script>
 // 앱에서 열었을 때만: 휴대폰 크기에 맞추고 아래에 "앱 첫 화면" 단추를 보여 줍니다. 일반 방문자 화면은 그대로입니다.
 (function(){
   var on = /[?&]app=1/.test(location.search) || navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   try { if (on) sessionStorage.setItem('fogApp', '1'); else on = sessionStorage.getItem('fogApp') === '1'; } catch (e) {}
+  // 설치 안내로 들어온 경우(?install=1): 앱 화면이 아니라 홈페이지로 보여 줍니다.
+  var ins = /[?&]install=1/.test(location.search) && !(navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+  if (ins) {
+    on = false; try { sessionStorage.removeItem('fogApp'); } catch (e) {}
+    var iv = document.createElement('meta'); iv.name = 'viewport'; iv.content = 'width=device-width, initial-scale=1'; document.head.appendChild(iv);
+    var is = document.createElement('style'); is.textContent = '@media (max-width:820px){#sitenav{position:static !important}}'; document.head.appendChild(is);
+  }
   if (!on) return;
   window.__FOGAPP = true;
   var en = /[?&]lang=en/.test(location.search);
   var m = document.createElement('meta'); m.name = 'viewport'; m.content = 'width=device-width, initial-scale=1, viewport-fit=cover'; document.head.appendChild(m);
   var c = document.createElement('style');
-  c.textContent = '#sitenav{position:static !important}#fogjump{bottom:calc(92px + env(safe-area-inset-bottom)) !important}body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}#top,#about,#greetings,#programs,#services,#homecare,#visit,#videos,#brain,#month,#events,#faq,#contact{scroll-margin-top:0 !important}#fogbar{position:fixed;left:0;right:0;bottom:0;z-index:700;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d3e2f7;font-family:"Noto Sans KR",system-ui,sans-serif}#fogbar a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:20px;font-weight:900;background:#0d2b5e;color:#fff}#fogbar a+a{background:#2563c9}';
+  c.textContent = '#install{display:none}#sitenav{position:static !important}#fogjump{bottom:calc(92px + env(safe-area-inset-bottom)) !important}body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}#top,#about,#greetings,#programs,#services,#homecare,#visit,#videos,#brain,#month,#events,#faq,#contact{scroll-margin-top:0 !important}#fogbar{position:fixed;left:0;right:0;bottom:0;z-index:700;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d3e2f7;font-family:"Noto Sans KR",system-ui,sans-serif}#fogbar a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:20px;font-weight:900;background:#0d2b5e;color:#fff}#fogbar a+a{background:#2563c9}';
   document.head.appendChild(c);
   document.addEventListener('DOMContentLoaded', function(){
     var b = document.createElement('div'); b.id = 'fogbar';
@@ -506,6 +515,9 @@ a.navlink:hover::after{transform:scaleX(1)}
       <sc-for list="{{strip}}" as="m" hint-placeholder-count="12"><img src="{{m.src}}" alt="" loading="lazy" style="height:170px;width:auto;aspect-ratio:3/2;object-fit:cover;border-radius:22px;display:block;box-shadow:0 10px 28px rgba(37,99,201,0.14)"></sc-for>
     </div>
   </div>
+
+  <!-- 앱 설치 안내 (내용은 app/install.js) -->
+  <div id="install"></div>
 
   <!-- QUICK MENU -->
   <div style="background:#f3f8ff">
@@ -1604,8 +1616,7 @@ const monthGames = [
       { href: '#services', title: pick('이용 자격과 비용', 'Eligibility and cost'), note: pick('메디케이드 · SSI · CCSP', 'Medicaid · SSI · CCSP') },
       { href: '#contact', title: pick('오시는 길', 'Find us'), note: C.addr2 },
       { href: '#videos', title: pick('센터 영상', 'Center videos'), note: pick('유튜브로 보는 센터의 하루', 'A day at the center on YouTube') },
-      { href: '#top', title: pick('사진 갤러리', 'Photo gallery'), note: pick('센터의 모습을 사진으로', 'See the center in photos'), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openGal(); } },
-      { href: 'app/', title: pick('앱 설치', 'Get the app'), note: pick('휴대폰에 깔고 쉽게 들어오기', 'Put the center on your phone') }
+      { href: '#top', title: pick('사진 갤러리', 'Photo gallery'), note: pick('센터의 모습을 사진으로', 'See the center in photos'), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openGal(); } }
     ];
     quick.forEach((x, i) => { x.c = ['#2563c9', '#1f9d6b', '#e04a3a', '#c07f00', '#2563c9'][i % 5]; });
     const P = (x) => IMG(x);
@@ -2260,8 +2271,9 @@ const monthGames = [
 </script>
 <script>
 // 게임에서 돌아오면 두뇌 게임방 자리로 바로 가기
-(function(){var h=location.hash; if(h!=='#brain'&&h!=='#month') return; var n=0, stop=false; ['touchstart','wheel','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true})});
+(function(){var h=location.hash; if(h!=='#brain'&&h!=='#month'&&h!=='#install') return; var n=0, stop=false; ['touchstart','wheel','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true})});
 var t=setInterval(function(){var e=document.querySelector(h); if(stop||++n>60){clearInterval(t);return} if(e&&n%3===0) e.scrollIntoView({behavior:'instant',block:'start'}); if(e&&n>25) clearInterval(t);},100);})();
 </script>
+<script src="app/install.js"></script>
 </body>
 </html>
