@@ -374,6 +374,35 @@ try { window.__dcHostRuntime = true; } catch (e) {}
   } catch (e) {}
 })();
 </script>
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<script>
+// 앱에서 열었을 때만: 휴대폰 크기에 맞추고 아래에 "앱 첫 화면" 단추를 보여 줍니다. 일반 방문자 화면은 그대로입니다.
+(function(){
+  var on = /[?&]app=1/.test(location.search) || navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  try { if (on) sessionStorage.setItem('fogApp', '1'); else on = sessionStorage.getItem('fogApp') === '1'; } catch (e) {}
+  if (!on) return;
+  window.__FOGAPP = true;
+  var en = /[?&]lang=en/.test(location.search);
+  var m = document.createElement('meta'); m.name = 'viewport'; m.content = 'width=device-width, initial-scale=1, viewport-fit=cover'; document.head.appendChild(m);
+  var c = document.createElement('style');
+  c.textContent = '#sitenav{position:static !important}#fogjump{bottom:calc(92px + env(safe-area-inset-bottom)) !important}body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}#top,#about,#greetings,#programs,#services,#homecare,#visit,#videos,#brain,#month,#events,#faq,#contact{scroll-margin-top:0 !important}#fogbar{position:fixed;left:0;right:0;bottom:0;z-index:700;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d3e2f7;font-family:"Noto Sans KR",system-ui,sans-serif}#fogbar a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:20px;font-weight:900;background:#0d2b5e;color:#fff}#fogbar a+a{background:#2563c9}';
+  document.head.appendChild(c);
+  document.addEventListener('DOMContentLoaded', function(){
+    var b = document.createElement('div'); b.id = 'fogbar';
+    b.innerHTML = '<a href="app/">' + (en ? 'App home' : '앱 첫 화면') + '</a><a href="tel:+17704474898">' + (en ? 'Call' : '전화하기') + '</a>';
+    document.body.appendChild(b);
+    var h = location.hash === '#form' ? 'form' : location.hash, n = 0, stop = false, did = false, l = false;
+    ['touchstart','wheel','keydown','mousedown'].forEach(function(e){ addEventListener(e, function(ev){ if (ev.isTrusted) stop = true; }, { passive: true }); });
+    var t = setInterval(function(){
+      if (++n > 80 || stop) { clearInterval(t); return; }
+      if (en && !l) { var x = [].slice.call(document.querySelectorAll('#sitenav button')).filter(function(e){ return e.textContent.trim() === 'English'; })[0]; if (!x) return; x.click(); l = true; return; }
+      if (h === '#gallery') { if (!did) { var g = [].slice.call(document.querySelectorAll('#sitenav a')).filter(function(e){ return /^(갤러리|Gallery)$/.test(e.textContent.trim()); })[0]; if (g) { did = true; g.click(); clearInterval(t); } } return; }
+      if (/^(form|#[a-z]+)$/.test(h)) { var e = h === 'form' ? (document.querySelector('form[action="contact.php"]') || {}).parentNode : document.querySelector(h); if (e && n % 3 === 0) e.scrollIntoView({ behavior: 'instant', block: 'start' }); if (e && n > 25) clearInterval(t); }
+      else if (l || !en) clearInterval(t);
+    }, 100);
+  });
+})();
+</script>
 </head>
 <body>
 <x-dc>
@@ -877,7 +906,7 @@ a.navlink:hover::after{transform:scaleX(1)}
   </sc-if>
 
   <!-- BACK TO TOP -->
-  <div style="position:fixed;right:20px;bottom:24px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:10px">
+  <div id="fogjump" style="position:fixed;right:20px;bottom:24px;z-index:900;display:flex;flex-direction:column;align-items:center;gap:10px">
   <sc-if value="{{showTop}}" hint-placeholder-val="{{ false }}">
     <a href="#top" onClick="{{goTop}}" aria-label="{{topAria}}" style="{{topBtnStyle}}">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
@@ -1575,7 +1604,8 @@ const monthGames = [
       { href: '#services', title: pick('이용 자격과 비용', 'Eligibility and cost'), note: pick('메디케이드 · SSI · CCSP', 'Medicaid · SSI · CCSP') },
       { href: '#contact', title: pick('오시는 길', 'Find us'), note: C.addr2 },
       { href: '#videos', title: pick('센터 영상', 'Center videos'), note: pick('유튜브로 보는 센터의 하루', 'A day at the center on YouTube') },
-      { href: '#top', title: pick('사진 갤러리', 'Photo gallery'), note: pick('센터의 모습을 사진으로', 'See the center in photos'), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openGal(); } }
+      { href: '#top', title: pick('사진 갤러리', 'Photo gallery'), note: pick('센터의 모습을 사진으로', 'See the center in photos'), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openGal(); } },
+      { href: 'app/', title: pick('앱 설치', 'Get the app'), note: pick('휴대폰에 깔고 쉽게 들어오기', 'Put the center on your phone') }
     ];
     quick.forEach((x, i) => { x.c = ['#2563c9', '#1f9d6b', '#e04a3a', '#c07f00', '#2563c9'][i % 5]; });
     const P = (x) => IMG(x);

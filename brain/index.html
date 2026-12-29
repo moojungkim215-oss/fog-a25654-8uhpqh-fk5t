@@ -51,6 +51,11 @@ h1,h2,h3,p{margin:0}
 </style>
 <main id="home" hidden>
  <nav class="bar" id="site" hidden><a href="../index.html#brain">← 센터 홈페이지</a></nav>
+ <script>
+ // 앱에서 열었을 때만 "앱 첫 화면"으로 돌아갑니다.
+ (function(){var on=/[?&]app=1/.test(location.search)||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;try{if(on)sessionStorage.setItem('fogApp','1');else on=sessionStorage.getItem('fogApp')==='1'}catch(e){}
+ if(on){var a=document.querySelector('#site a');a.href='../app/';a.textContent='← 앱 첫 화면'}})();
+ </script>
  <section class="hero"><div><h1>두뇌 게임방</h1><p>손가락으로 눌러서 즐기는 게임</p></div><img id="heroimg" alt="눈썰매를 타는 아이들과 할머니 그림"></section>
  <section class="month"><h2><small>1월 이달의 게임</small>새해와 겨울</h2><div class="mg" id="mg"></div></section>
  <section class="lvs"><h2>단계를 고르세요</h2><p>처음이시면 쉬움부터 해 보세요.</p><div class="lv" id="lv"></div></section>

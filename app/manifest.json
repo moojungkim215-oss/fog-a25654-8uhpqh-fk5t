@@ -1,0 +1,17 @@
+{
+  "id": "/app/",
+  "name": "행복건강복지센터",
+  "short_name": "행복센터",
+  "description": "아틀란타 행복건강복지센터 앱",
+  "lang": "ko",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
