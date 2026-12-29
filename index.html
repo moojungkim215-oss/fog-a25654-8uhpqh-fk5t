@@ -2274,6 +2274,6 @@ const monthGames = [
 (function(){var h=location.hash; if(h!=='#brain'&&h!=='#month'&&h!=='#install') return; var n=0, stop=false; ['touchstart','wheel','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true})});
 var t=setInterval(function(){var e=document.querySelector(h); if(stop||++n>60){clearInterval(t);return} if(e&&n%3===0) e.scrollIntoView({behavior:'instant',block:'start'}); if(e&&n>25) clearInterval(t);},100);})();
 </script>
-<script src="app/install.js"></script>
+<script src="app/install.js?v=__SITE_VER__"></script>
 </body>
 </html>
