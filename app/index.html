@@ -69,9 +69,9 @@ header img{width:min(48vw,230px);height:auto;display:block}
 .big i{position:relative}
 .big i::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid #fff;opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.big i{animation:breathe 3.4s ease-in-out infinite}
-.big i::after{animation:ring 3.4s ease-out infinite}
-.big.b i,.big.b i::after{animation-delay:1.7s}
+.big i{animation:breathe 3s ease-in-out infinite}
+.big i::after{animation:ring 3s ease-out infinite}
+.big.b i,.big.b i::after{animation-delay:1.5s}
 }
 @keyframes breathe{0%,50%,100%{transform:scale(1)}22%{transform:scale(1.14)}}
 @keyframes ring{0%,10%{transform:scale(1);opacity:0}18%{opacity:.75}50%,100%{transform:scale(1.42);opacity:0}}
