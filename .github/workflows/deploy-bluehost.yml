@@ -26,7 +26,7 @@ jobs:
         if: env.FTP_SERVER != ''
       - name: 새 버전 표시 넣기
         if: env.FTP_SERVER != ''
-        run: sed -i "s/__SITE_VER__/${GITHUB_SHA}/g" index.html
+        run: sed -i "s/__SITE_VER__/${GITHUB_SHA}/g" index.html app/index.html
       - name: Bluehost로 업로드
         if: env.FTP_SERVER != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

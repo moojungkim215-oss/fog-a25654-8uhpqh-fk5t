@@ -13,6 +13,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="행복센터">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="site-ver" content="__SITE_VER__">
+<script>
+// 새 화면이 올라오면 앱이 스스로 바꿔 줍니다. 앱을 열 때와, 다른 앱에 갔다가 돌아올 때 확인합니다.
+(function(){
+  var cur='__SITE_VER__', last=0; if(cur.indexOf('__')===0) return;
+  function check(){
+    if(Date.now()-last<30000) return; last=Date.now();
+    fetch(location.pathname+'?fresh='+Date.now(),{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+      var m=h.match(/name="site-ver" content="([^"]+)"/); if(!m||m[1]===cur) return;
+      try{ if(sessionStorage.getItem('fogAppReloaded')===m[1]) return; sessionStorage.setItem('fogAppReloaded',m[1]); }catch(e){ return; }
+      var go=function(){location.reload()}; fetch(location.pathname,{cache:'reload'}).then(go,go);
+    }).catch(function(){});
+  }
+  check();
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
+  addEventListener('pageshow',function(e){ if(e.persisted) check(); });
+})();
+</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">

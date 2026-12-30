@@ -391,6 +391,7 @@ try { window.__dcHostRuntime = true; } catch (e) {}
   }
   if (!on) return;
   window.__FOGAPP = true;
+  try { fetch('app/', { cache: 'reload' }).catch(function(){}); } catch (e) {} // 앱 첫 화면도 새것으로 받아 둡니다
   var en = /[?&]lang=en/.test(location.search);
   var m = document.createElement('meta'); m.name = 'viewport'; m.content = 'width=device-width, initial-scale=1, viewport-fit=cover'; document.head.appendChild(m);
   var c = document.createElement('style');
