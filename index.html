@@ -377,6 +377,75 @@ try { window.__dcHostRuntime = true; } catch (e) {}
 <link rel="apple-touch-icon" href="app/icon-180.png">
 <link rel="manifest" href="app/manifest.json">
 <meta name="apple-mobile-web-app-title" content="행복센터">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style id="fogphone">
+/* 휴대폰(화면 폭 820px 이하)에서만 적용됩니다. 컴퓨터 화면은 그대로입니다. */
+#fogmenu,.pastbtn{display:none}
+@media (max-width:820px){
+html{-webkit-text-size-adjust:100%}
+.topin{padding:7px 16px !important;font-size:14px !important;gap:2px 16px !important;letter-spacing:-.01em}
+.navrow{padding:8px 16px !important;flex-wrap:nowrap !important;gap:12px !important}
+.navrow>a:first-child{min-width:0}
+.navrow>a:first-child img{height:54px !important}
+#fogmenu{display:flex;align-items:center;gap:9px;flex:none;min-height:50px;padding:0 17px;border:0;border-radius:15px;background:#0d2b5e;color:#fff;font:800 19px/1 "Noto Sans KR",system-ui,sans-serif;cursor:pointer}
+#fogmenu svg{width:22px;height:22px}
+#fogmenu .x{display:none}
+.fogopen #fogmenu .x{display:contents}.fogopen #fogmenu .o{display:none}
+.navitems{display:none !important}
+.fogopen .navitems{display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important;position:absolute;left:0;right:0;top:100%;padding:16px 16px 20px;background:#fff;border-bottom:3px solid #2563c9;box-shadow:0 26px 40px rgba(13,43,94,.24);max-height:calc(100vh - 100px);overflow:auto;box-sizing:border-box}
+.navitems a.navlink{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 6px !important;border-radius:14px;background:#eef4ff;color:#0d2b5e !important;font-size:20px !important;font-weight:700}
+.navitems a.navlink::after{display:none}
+.navitems>div{grid-column:1/-1;border-radius:14px !important}
+.navitems>div button{flex:1;min-height:54px;font-size:19px !important}
+.navitems>a.cta{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:58px;font-size:20px !important;border-radius:14px !important}
+#top>div:nth-of-type(4){padding:34px 18px 26px !important}
+#top>div:nth-of-type(5){padding:0 16px 28px !important}
+.marq{padding-bottom:28px !important}
+.mtrack img{height:130px !important}
+.quickgrid{grid-template-columns:1fr 1fr !important;padding:0 16px 36px !important}
+.quickgrid>a{padding:16px 14px 14px !important}
+.quickgrid>a>div:first-child{font-size:22px !important}
+.quickgrid .arr{margin-top:auto !important}
+.statgrid{grid-template-columns:1fr 1fr !important;gap:24px 14px !important;padding:36px 16px !important}
+#about>div,#greetings>div,#programs>div,#services>div,#homecare>div,#visit>div,#voices>div,#videos>div,#brain>div,#events>div,#faq>div{padding:48px 16px !important}
+h2.ttl{margin-bottom:26px !important}
+h2.ttl+p{margin-bottom:26px !important}
+.ttl::after{margin-top:12px}
+#about .reveal,#services .reveal,#visit .reveal,#voices .reveal,#homecare>div>.reveal:last-child{padding:22px 20px !important}
+#about .reveal>div:first-child{margin-bottom:-8px}
+#greetings .reveal>div{padding:22px 20px !important}
+#homecare>div{gap:24px !important}
+#about [style*="font-size: 15px"],#greetings [style*="font-size: 15px"],#services [style*="font-size: 15px"],#homecare [style*="font-size: 15px"],#visit [style*="font-size: 15px"],#voices [style*="font-size: 15px"]{font-size:18px !important}
+#events .reveal{padding-top:20px !important;padding-left:20px !important;padding-right:20px !important}
+#events .reveal>div>div:nth-child(1){font-size:18px !important}
+#events .reveal>div>div:nth-child(2){font-size:23px !important}
+#events .reveal>div>div:nth-child(3){font-size:18px !important}
+#events h3{margin-top:14px !important}
+.evpast{display:none !important}
+.pastbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:0 0 14px;border:2px solid #b9cff0;border-radius:16px;background:#fff;color:#2563c9;font:700 19px/1.2 "Noto Sans KR",system-ui,sans-serif;cursor:pointer}
+#fogjump{right:10px !important;bottom:14px !important;gap:8px !important}
+#fogjump>*{width:48px !important;height:48px !important;opacity:.86}
+#dc-root{word-break:keep-all;overflow-wrap:break-word}
+.navitems>div{order:2}.navitems>a.cta{grid-column:auto !important;min-height:56px !important;padding:0 6px !important}
+#about .reveal>div:nth-child(2){font-size:25px !important}
+#homecare .cta{margin-left:0 !important}
+#voices .reveal>div:first-child{margin-top:16px;height:20px !important}
+#contact>div:first-child{padding:48px 16px !important}
+#contact [style*="font-size: 13px"],#contact [style*="font-size: 14px"],#contact [style*="font-size: 15px"]{font-size:17px !important}
+#contact input,#contact textarea{font-size:19px !important}
+#top,#about,#greetings,#programs,#services,#homecare,#visit,#videos,#brain,#month,#events,#faq,#contact{scroll-margin-top:78px !important}
+}
+@media (max-width:360px){.navrow>a:first-child img{height:46px !important}#fogmenu{padding:0 13px;font-size:18px}}
+</style>
+<script>
+// 휴대폰 메뉴: "메뉴" 단추로 펼치고, 메뉴를 고르거나 바깥을 누르면 접습니다.
+document.addEventListener('click',function(e){
+  var h=document.documentElement,t=e.target,b=t.closest&&t.closest('#fogmenu');
+  var o=b?!h.classList.contains('fogopen'):h.classList.contains('fogopen')&&!!(t.closest&&t.closest('.navitems')&&!t.closest('a'));
+  h.classList.toggle('fogopen',o);
+  var m=document.querySelector('#dc-root #fogmenu'); if(m) m.setAttribute('aria-expanded',o);
+},true);
+</script>
 <script>
 // 앱에서 열었을 때만: 휴대폰 크기에 맞추고 아래에 "앱 첫 화면" 단추를 보여 줍니다. 일반 방문자 화면은 그대로입니다.
 (function(){
@@ -387,7 +456,7 @@ try { window.__dcHostRuntime = true; } catch (e) {}
   if (ins) {
     on = false; try { sessionStorage.removeItem('fogApp'); } catch (e) {}
     var iv = document.createElement('meta'); iv.name = 'viewport'; iv.content = 'width=device-width, initial-scale=1'; document.head.appendChild(iv);
-    var is = document.createElement('style'); is.textContent = '@media (max-width:820px){#sitenav{position:static !important}}'; document.head.appendChild(is);
+    var is = document.createElement('style'); is.textContent = '@media (max-width:820px){#sitenav{position:relative !important}}'; document.head.appendChild(is);
   }
   if (!on) return;
   window.__FOGAPP = true;
@@ -395,7 +464,7 @@ try { window.__dcHostRuntime = true; } catch (e) {}
   var en = /[?&]lang=en/.test(location.search);
   var m = document.createElement('meta'); m.name = 'viewport'; m.content = 'width=device-width, initial-scale=1, viewport-fit=cover'; document.head.appendChild(m);
   var c = document.createElement('style');
-  c.textContent = '#install{display:none}#sitenav{position:static !important}#fogjump{bottom:calc(92px + env(safe-area-inset-bottom)) !important}body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}#top,#about,#greetings,#programs,#services,#homecare,#visit,#videos,#brain,#month,#events,#faq,#contact{scroll-margin-top:0 !important}#fogbar{position:fixed;left:0;right:0;bottom:0;z-index:700;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d3e2f7;font-family:"Noto Sans KR",system-ui,sans-serif}#fogbar a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:20px;font-weight:900;background:#0d2b5e;color:#fff}#fogbar a+a{background:#2563c9}';
+  c.textContent = '#install{display:none}#sitenav{position:relative !important}#fogjump{bottom:calc(92px + env(safe-area-inset-bottom)) !important}body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}#top,#about,#greetings,#programs,#services,#homecare,#visit,#videos,#brain,#month,#events,#faq,#contact{scroll-margin-top:0 !important}#fogbar{position:fixed;left:0;right:0;bottom:0;z-index:700;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d3e2f7;font-family:"Noto Sans KR",system-ui,sans-serif}#fogbar a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-size:20px;font-weight:900;background:#0d2b5e;color:#fff}#fogbar a+a{background:#2563c9}';
   document.head.appendChild(c);
   document.addEventListener('DOMContentLoaded', function(){
     var b = document.createElement('div'); b.id = 'fogbar';
@@ -461,7 +530,7 @@ a.navlink:hover::after{transform:scaleX(1)}
   <div style="zoom:{{zoomVal}}">
   <!-- TOP BAR -->
   <div style="background:linear-gradient(135deg,#0d2b5e 0%,#173f8f 55%,#1f6fc9 100%);color:#f5f5f7">
-    <div style="max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;font-size:14px">
+    <div class="topin" style="max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;font-size:14px">
       <div>{{t.topAddr}}</div>
       <div style="display:flex;flex-wrap:wrap;gap:4px 20px">
         <a href="{{t.telHref}}" style="font-weight:700">{{t.topPhone}}</a>
@@ -472,9 +541,10 @@ a.navlink:hover::after{transform:scaleX(1)}
 
   <!-- NAV -->
   <div id="sitenav" style="position:sticky;top:0;z-index:10;background:rgba(251,251,253,0.9);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #e5e5ea">
-    <div style="max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px">
+    <div class="navrow" style="max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px">
       <a href="#top" onClick="{{goTop}}" style="display:block;line-height:0"><img src="{{t.imgLogo}}" alt="행복건강복지센터 Atlanta Adult Day Healthcare Center 퍼스트 윈 홈케어 (First One Homecare)" style="height:88px;width:auto;max-width:100%;display:block"></a>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 11px">
+      <button type="button" id="fogmenu" aria-expanded="false"><span class="o"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span><span class="o">{{t.menuBtn}}</span><span class="x">✕ {{t.menuClose}}</span></button>
+      <div class="navitems" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 11px">
         <sc-for list="{{nav}}" as="n" hint-placeholder-count="7">
           <a class="navlink" href="{{n.href}}" onClick="{{n.go}}" style="font-size:15px;color:#424245;padding:10px 0">{{n.label}}</a>
         </sc-for>
@@ -519,7 +589,7 @@ a.navlink:hover::after{transform:scaleX(1)}
 
   <!-- QUICK MENU -->
   <div style="background:#f3f8ff">
-    <div style="max-width:1400px;margin:0 auto;padding:0 24px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px">
+    <div class="quickgrid" style="max-width:1400px;margin:0 auto;padding:0 24px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px">
       <sc-for list="{{quick}}" as="q" hint-placeholder-count="4">
         <a href="{{q.href}}" onClick="{{q.go}}" class="reveal lift" style="display:flex;flex-direction:column;gap:6px;background:#ffffff;border:2px solid #d3e2f7;border-top:5px solid {{q.c}};box-shadow:0 10px 26px rgba(37,99,201,0.08);border-radius:22px;padding:22px 16px 18px">
           <div style="font-size:24px;font-weight:800;letter-spacing:-0.01em;word-break:keep-all">{{q.title}}</div>
@@ -532,7 +602,7 @@ a.navlink:hover::after{transform:scaleX(1)}
 
   <!-- TRUST STATS -->
   <div style="background:linear-gradient(180deg,#eaf2ff 0%,#fffaf2 100%)">
-    <div style="max-width:1120px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;text-align:center">
+    <div class="statgrid" style="max-width:1120px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;text-align:center">
       <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
         <div class="reveal">
           <div class="gnum" style="font-size:clamp(40px,5vw,60px);font-weight:900;letter-spacing:-0.03em;line-height:1.1">{{s.big}}</div>
@@ -672,7 +742,7 @@ a.navlink:hover::after{transform:scaleX(1)}
   </div>
 
   <!-- TESTIMONIALS -->
-  <div style="background:linear-gradient(180deg,#fffaf2 0%,#f3f8ff 100%)">
+  <div id="voices" style="background:linear-gradient(180deg,#fffaf2 0%,#f3f8ff 100%)">
     <div style="max-width:1120px;margin:0 auto;padding:96px 24px">
       <h2 class="ttl" style="margin:0 0 16px;text-align:center;font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:900;letter-spacing:-0.02em">{{t.voiceTitle}}</h2>
       <p style="margin:0 auto 48px;max-width:660px;text-align:center;font-size:19px;color:#424245">{{t.voiceSub}}</p>
@@ -765,9 +835,12 @@ a.navlink:hover::after{transform:scaleX(1)}
     <div style="max-width:1120px;margin:0 auto;padding:96px 24px">
       <h2 class="ttl" style="margin:0 0 16px;text-align:center;font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:900;letter-spacing:-0.02em">{{t.eventsTitle}}</h2>
       <p style="margin:0 auto 48px;max-width:660px;text-align:center;font-size:19px;color:#424245">{{t.eventsSub}}</p>
+      <sc-if value="{{hasPast}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="pastbtn" onClick="{{togglePast}}">{{pastLabel}}</button>
+      </sc-if>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
         <sc-for list="{{events}}" as="e" hint-placeholder-count="4">
-          <div style="display:contents">
+          <div class="{{e.cls}}" style="display:contents">
             <sc-if value="{{e.head}}" hint-placeholder-val="{{ false }}">
               <h3 style="grid-column:1/-1;margin:24px 0 0;font-size:26px;font-weight:900;letter-spacing:-0.01em;color:#1d1d1f;border-bottom:2px solid #d3e2f7;padding-bottom:10px">{{e.month}}</h3>
             </sc-if>
@@ -1463,6 +1536,8 @@ class Component extends DCLogic {
       topHours: pick('월~금 9:00am – 2:00pm', 'Mon–Fri 9:00am – 2:00pm'),
       brand: pick('행복건강복지센터', 'Atlanta Adult Day Healthcare'),
       navCta: pick('견학 신청', 'Book a visit'),
+      menuBtn: pick('메뉴', 'Menu'),
+      menuClose: pick('닫기', 'Close'),
       eyebrow: pick('아틀란타 행복건강복지센터', 'Atlanta Adult Day Healthcare Center'),
       heroTitle: pick('내 부모님처럼,\n모시겠습니다.', 'Care for your parents,\nas if they were ours.'),
       heroSub: pick('2009년부터 아틀란타 한인 어르신과 가족 곁을 지켜 왔습니다.', "A senior day care center serving Atlanta's Korean-American community and their families since 2009."),
@@ -1710,7 +1785,12 @@ const monthGames = [
       yearend: { img: 'images/yearend.svg', c: '#2c4a8a', top: '#2c4a8a', bg: 'linear-gradient(160deg,#fffdf8 0%,#f6efe2 100%)', bd: '#e7dcc6', tc: '#1f2a40', nc: '#5d5a55' },
       newstart: { img: 'images/newstart.svg', c: '#c0612a', top: '#f5a35a', bg: 'linear-gradient(160deg,#fffcf6 0%,#fdf0e0 100%)', bd: '#f4dcc0', tc: '#3b2a1a', nc: '#6b5847' } };
     const autoTheme = (x) => { const w = (x.what_ko || '') + ' ' + (x.what_en || ''); if (/생일|생신|[Bb]irthday/.test(w)) return 'birthday'; if (/미용|[Hh]aircut/.test(w)) return 'haircut'; if (/종무식/.test(w)) return 'yearend'; if (/시무식/.test(w)) return 'newstart'; return ''; };
-    const events = evList.map((x, i) => { const m = x['m_' + lg] || x.m_ko || ''; const head = !!m && m !== prevM; if (m) prevM = m; const al = !!x.alert; const t = TH[x.theme || autoTheme(x)]; const base = al ? '#d93025' : ['#2563c9', '#1f9d6b', '#e08a1e'][i % 3]; return { head, month: m, art: !!t, artSrc: t ? t.img : '', c: t ? t.c : base, top: t ? t.top : base, bg: t ? t.bg : al ? '#fff4f2' : '#ffffff', bd: t ? t.bd : al ? '#f5c6c0' : '#d3e2f7', pb: t ? '110px' : '28px', tc: t ? t.tc : '#1d1d1f', nc: t ? t.nc : '#6e6e73', when: x['when_' + lg] || x.when_ko || '', what: x['what_' + lg] || x.what_ko || '', note: x['note_' + lg] || x.note_ko || '', photo: !!x.photo, photoSrc: x.photo || '' }; });
+    // 휴대폰에서는 지난달 소식을 접어 둡니다. (이번 달부터의 소식이 하나도 없으면 접지 않습니다)
+    let ymP = 0; const nowD = new Date(), ymN = nowD.getFullYear() * 12 + nowD.getMonth();
+    const yms = evList.map((x) => { const q = /(\d{4})\D+(\d{1,2})/.exec(x.m_ko || ''); if (q) ymP = +q[1] * 12 + +q[2] - 1; return ymP; });
+    const canFold = yms.some((y) => y >= ymN), isPast = (i) => canFold && yms[i] > 0 && yms[i] < ymN;
+    const pastN = yms.filter((y, i) => isPast(i)).length, pastOpen = !!this.state.pastOpen;
+    const events = evList.map((x, i) => { const m = x['m_' + lg] || x.m_ko || ''; const head = !!m && m !== prevM; if (m) prevM = m; const al = !!x.alert; const t = TH[x.theme || autoTheme(x)]; const base = al ? '#d93025' : ['#2563c9', '#1f9d6b', '#e08a1e'][i % 3]; return { cls: isPast(i) && !pastOpen ? 'evpast' : 'ev', head, month: m, art: !!t, artSrc: t ? t.img : '', c: t ? t.c : base, top: t ? t.top : base, bg: t ? t.bg : al ? '#fff4f2' : '#ffffff', bd: t ? t.bd : al ? '#f5c6c0' : '#d3e2f7', pb: t ? '110px' : '28px', tc: t ? t.tc : '#1d1d1f', nc: t ? t.nc : '#6e6e73', when: x['when_' + lg] || x.when_ko || '', what: x['what_' + lg] || x.what_ko || '', note: x['note_' + lg] || x.note_ko || '', photo: !!x.photo, photoSrc: x.photo || '' }; });
 
     const faqSource = [
       { q: pick('메디케이드가 없어도 이용할 수 있나요?', 'Can I join without Medicaid?'), a: pick('메디케이드와 SSI 수혜자는 본인 부담금 없이 정부 지원으로 이용하십니다. 그 외의 경우 가능한 혜택이 있는지 신속하고 정확하게 알아봐 드리니 먼저 문의해 주세요.', 'Medicaid and SSI recipients attend with no out-of-pocket cost. For everyone else, we will check what benefits may be available, so please contact us first.') },
@@ -2253,6 +2333,7 @@ const monthGames = [
         const dy = t1.clientY - (y0 == null ? t1.clientY : y0);
         if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 1.5) this.lbGo(dx < 0 ? 1 : -1);
       },
+      hasPast: pastN > 0, pastLabel: pastOpen ? pick('지난 소식 접기', 'Hide past news') : pick('지난 소식 보기 (' + pastN + ')', 'Show past news (' + pastN + ')'), togglePast: () => this.setState({ pastOpen: !this.state.pastOpen }),
       t, nav, brainLv, brainGames, monthGames, stats, strengths, programs, services, steps, voices, events, faqs, accent, cats, tiles, catEdits,
       canEdit: !!this.state.canEdit,
       edit: editing,
