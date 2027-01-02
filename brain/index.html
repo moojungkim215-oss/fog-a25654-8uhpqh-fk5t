@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>두뇌 게임방</title>
-<meta name="claude:search" content="휴대폰에서 손가락으로 눌러서 하는 두뇌 게임 모음. 틀린 그림 찾기, 사라진 것 찾기, 순서 기억하기, 그림 세기, 계산, 규칙, 속담, 시계, 추리 등 10가지 게임을 네 단계로 즐긴다. 그림은 두 손가락으로 크게 볼 수 있다. 1월 이달의 게임은 새해와 겨울이다. Touch brain games in Korean.">
+<meta name="claude:search" content="휴대폰에서 손가락으로 눌러서 하는 두뇌 게임 모음. 틀린 그림 찾기, 사라진 것 찾기, 순서 기억하기, 그림 세기, 계산, 규칙, 속담, 시계, 추리 등 18가지 게임을 네 단계로 즐긴다. 그림은 두 손가락으로 크게 볼 수 있다. 1월 이달의 게임은 새해와 겨울이다. Touch brain games in Korean.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
@@ -59,6 +59,7 @@ h1,h2,h3,p{margin:0}
  <section class="hero"><div><h1>두뇌 게임방</h1><p>손가락으로 눌러서 즐기는 게임</p></div><img id="heroimg" alt="눈썰매를 타는 아이들과 할머니 그림"></section>
  <section class="month"><h2><small>1월 이달의 게임</small>새해와 겨울</h2><div class="mg" id="mg"></div></section>
  <section class="lvs"><h2>단계를 고르세요</h2><p>처음이시면 쉬움부터 해 보세요.</p><div class="lv" id="lv"></div></section>
+ <section class="bdr"><h2>장기·바둑·오목</h2><p>컴퓨터와 두거나, 둘이 마주 앉아 둡니다.</p><div class="mg" id="bg"></div></section>
  <div class="foot"><b>행복건강복지센터</b><br>(770) 447-4898</div>
 </main>
 
@@ -150,11 +151,92 @@ h1,h2,h3,p{margin:0}
 .shake{animation:shake .15s 2}
 @media (max-height:640px){.ops button{min-height:54px}.bar{min-height:52px}.tools button{min-height:46px}#body{gap:7px;padding-top:7px}}
 </style>
+<style>
+/* 새 게임 8가지 */
+#pick h3{grid-column:1/-1;font-size:25px;font-weight:900;color:var(--c);line-height:1.2;padding:6px 2px 0}
+#pick h3:not(:first-child){margin-top:14px}
+.sub{display:block;font-size:max(18px,.68em);font-weight:700;color:var(--ink);line-height:1.35}
+.say{text-align:center;font-weight:700;font-size:clamp(19px,5.1vw,24px);line-height:1.35}.say b{font-weight:900;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.chips span{border:3px solid var(--c);background:#fff;border-radius:99px;padding:1px 14px;font-weight:900;font-size:clamp(20px,5.6vw,27px)}
+.chips .f{text-decoration:line-through;border-color:transparent}
+.wg,.sd{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100cqw,100cqh,640px);aspect-ratio:1;touch-action:none}
+.sq{container-type:size;width:100%}
+.wg{gap:3px}.wg button{background:#fff;border:2px solid #cfdae4;border-radius:10px;font-weight:900;font-size:calc(min(100cqw,100cqh,640px)*.6/var(--n));line-height:1;touch-action:none}
+.wg .sel{background:#ffe27a!important;border-color:var(--red)}.wg .f{border-color:rgba(0,0,0,.25)}
+.sd{border:4px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;touch-action:manipulation}
+.sd button{border:1px solid #a9b6c2;display:grid;place-items:center;font-weight:900;font-size:calc(min(100cqw,100cqh,640px)*.72/var(--n));line-height:1;min-height:0;overflow:hidden}
+.sd .r{border-right:4px solid var(--ink)}.sd .b{border-bottom:4px solid var(--ink)}
+.sd .g{background:#eef2f6}.sd .near{background:#e0f0fb}.sd .on{background:#ffe27a;box-shadow:inset 0 0 0 4px var(--red)}.sd .mine{color:#1c69aa}
+.sd img{width:80%;height:80%;object-fit:contain;pointer-events:none}
+.pal{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:100%;max-width:620px;margin:0 auto}
+.pal button{background:#fff;border:3px solid var(--c);border-radius:14px;min-height:56px;display:grid;place-items:center;font-weight:900;font-size:27px;line-height:1}
+.pal img{width:min(44px,80%);aspect-ratio:1;object-fit:contain}.pal .off{opacity:.25}
+.memo{list-style:none;margin:0;background:#fffbe6;border:3px solid #e3cf8a;border-radius:16px;padding:12px 18px 16px;width:min(100%,460px);display:grid;gap:4px 14px}
+.memo.two{grid-template-columns:1fr 1fr;padding:12px}.memo h3{grid-column:1/-1;text-align:center;font-size:22px;font-weight:900;color:#7a4a2a;border-bottom:3px dashed #e3cf8a;padding-bottom:6px;margin-bottom:4px}
+.memo li{display:flex;align-items:center;gap:10px;font-size:clamp(23px,6.6vw,32px);line-height:1.3;min-height:clamp(52px,8.5dvh,76px)}
+.memo b{font-weight:900}.memo img{width:clamp(44px,7.5dvh,66px);aspect-ratio:1}.memo em{font-style:normal;font-weight:900;color:var(--red);margin-left:auto}
+.memo.two li{font-size:clamp(21px,5.8vw,30px)}.memo.w li{justify-content:center;font-size:clamp(25px,7.2vw,34px)}
+.cash{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.bill,.coin{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;line-height:1;color:#123c26;border:3px solid #187048;background:#cfe9cf;border-radius:8px;height:50px;width:98px;gap:3px;box-shadow:inset 0 0 0 3px #e9f6e6;white-space:nowrap}
+.bill i,.coin i{font-style:normal;font-size:27px}.b5{background:#d9d3ee;border-color:#5a4a96;color:#33265f}.b10{background:#f6dfae;border-color:#a06a10;color:#5c3a00}
+.coin{flex-direction:column;gap:1px;border-radius:50%;background:#dfe4ea;border-color:#6b7785;color:#1b2430;width:62px;height:62px;font-size:14px;box-shadow:inset 0 0 0 3px #f3f5f8}.coin i{font-size:23px}.c10{width:54px;height:54px;font-size:13px}.c10 i{font-size:20px}.c5{width:57px;height:57px;background:#cdd3da}
+.gd{background:#fff;border:3px solid #d5dfe8;border-radius:18px;padding:8px 16px;display:flex;flex-direction:column;align-items:center;min-width:128px}
+.gd img{width:clamp(56px,11dvh,110px);aspect-ratio:1}.gd b{font-weight:900;font-size:21px;line-height:1.25}.gd em{font:900 27px/1.2 'Noto Sans KR',sans-serif;color:var(--red)}
+.amt{font-size:1.5em;color:var(--red);line-height:1.15}
+.tray{flex:1;min-height:88px;width:100%;max-width:640px;margin:0 auto;border:4px dashed #9db0c1;border-radius:18px;background:#fff;padding:8px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:6px;overflow-y:auto}
+.tray p{font-size:20px;font-weight:700;color:#59636f;text-align:center}
+.till{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.till button{min-width:98px;min-height:62px;display:grid;place-items:center}.till button:active{scale:.94}
+.mz{flex:1;min-height:0;display:flex;justify-content:center}.mz svg{width:100%;height:100%;touch-action:none;outline-offset:-4px}
+.out{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.out span{min-width:2.6em;min-height:1.75em;border-bottom:5px solid #9db0c1;font-weight:900;font-size:clamp(24px,7vw,38px);line-height:1.5;text-align:center;padding:0 6px}
+.out .ok{border-color:var(--red);color:var(--ink);animation:pop .3s}
+.out.l{flex-direction:column;gap:5px;max-width:560px;flex-wrap:nowrap}.out.l span{border:3px dashed #9db0c1;border-radius:12px;font-size:clamp(19px,5.3vw,25px);text-align:left;padding:3px 14px;min-height:0;line-height:1.4}.out.l .ok{border:3px solid #187048;background:#e3f4e6;color:var(--ink)}
+.bits{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;max-width:760px}
+.bits button{background:#fff;border:4px solid var(--c);border-radius:18px;padding:8px 18px;min-height:62px;font-weight:900;font-size:clamp(23px,6.4vw,34px);line-height:1.2}
+.bits.l{display:grid;grid-template-columns:1fr;max-width:560px;gap:8px}.bits.l button{font-size:clamp(20px,5.7vw,27px);min-height:54px;padding:5px 14px}.bits .use{opacity:.22;border-style:dashed}.bits.l .use{display:none}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:4px;width:100%;max-width:760px;margin:0 auto}
+.find span{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:17px;line-height:1.2;background:#fff;border:2px solid #d5dfe8;border-radius:12px;padding:3px 2px}
+.find svg{width:46px;height:46px}.find.m{grid-template-columns:repeat(5,1fr)}.find.m svg{width:30px;height:30px}.find .ok{opacity:.3;text-decoration:line-through}
+@media (max-height:780px){.sm .gd{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 8px;padding:4px 10px;width:148px}.sm .gd img{width:40px}.sm .gd em{width:100%;text-align:center;line-height:1.1}}
+.tray .bill{width:84px;height:42px;font-size:15px}.tray .bill i{font-size:23px}.tray .coin{scale:.92;margin:-2px}
+@media (max-height:690px){.lo,.chips~.x{display:none}.chips span{font-size:19px;padding:0 11px}.chips{gap:5px}.bits.l button{min-height:46px;padding:2px 12px}.st{gap:8px}.till button{min-height:54px}}
+@media (min-width:820px){.find.m{grid-template-columns:repeat(10,1fr)}}
+</style>
 <main id="play" hidden><div class="bar"><button id="back">← 나가기</button><h2 id="gt"></h2><span class="pill" id="no"></span></div><div id="body"></div></main>
+
+<style>
+/* 장기·바둑·오목 */
+.bdr{background:#6b4423;color:#fff;padding:28px 16px 34px}.bdr h2{font-size:clamp(28px,7.6vw,38px);font-weight:900;line-height:1.2}.bdr p{margin-top:4px}
+.bdr .mg svg{width:104px;height:104px;display:block}
+@media (min-width:820px){.bdr{padding-left:48px;padding-right:48px}}
+#tb{--c:#6b4423;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#faf4e8;position:relative;overflow-y:auto;user-select:none;-webkit-user-select:none}
+#tb>.bar{position:sticky;top:0;z-index:4}
+.bset{width:100%;max-width:760px;margin:0 auto;padding:14px 16px 30px;display:grid;gap:12px}
+.bset h3{font-size:25px;font-weight:900;line-height:1.25}.pv{display:flex;justify-content:center}.pv svg{width:min(52vw,230px)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}.who button{background:var(--c);color:#fff;border-radius:18px;min-height:84px;font-weight:900;font-size:clamp(23px,6.4vw,29px);line-height:1.2}.who b{display:block;font-size:17px;font-weight:700}.who .wide{grid-column:1/-1;background:#fff;color:#6b4423;border:4px solid #6b4423;min-height:72px}.who .wide b{font-size:clamp(20px,5.7vw,25px);font-weight:900}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{background:#fff;border:3px solid #cdb592;border-radius:14px;min-height:54px;font-weight:900;font-size:clamp(17px,4.9vw,22px);line-height:1.15;padding:2px}.seg .on{background:var(--gold);border-color:#6b4423}
+.note{font-size:18px;font-weight:700;margin-top:-6px;text-align:center}
+.rule{background:#fff;border:3px solid #e2d2b6;border-radius:18px;padding:12px 16px;display:grid;gap:8px;font-size:20px}.rule b{font-weight:900;color:var(--red)}
+.bdw{flex:1;min-height:200px;display:flex;justify-content:center;align-items:center;padding:4px 6px;container-type:size;touch-action:manipulation;cursor:pointer}
+.bdw svg{width:min(100cqw,100cqh);height:auto;display:block}.bdw.j svg{width:min(100cqw,90.4cqh)}
+.bdw text,.pv text,.mg text{font-family:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',serif}
+.hp{animation:hpp .7s infinite alternate}@keyframes hpp{to{opacity:.35}}
+.turn{text-align:center;font-weight:700;font-size:clamp(19px,5.2vw,25px);line-height:1.3;padding:6px 12px;min-height:62px;display:flex;flex-direction:column;justify-content:center;flex:none}.turn b{font-weight:900;color:var(--red)}.turn>*{margin:0}.turn{display:grid;align-content:center}.turn small{display:block;font-size:17px}
+.turn.me{background:#ffe9a8}.turn.top{rotate:180deg;min-height:0}
+.fn{padding:8px 12px 12px;flex:none}.fn .tools{max-width:720px}.fn .tools button{font-size:clamp(17px,4.7vw,20px);padding:0 4px}.fn .four{display:grid;grid-template-columns:1fr 1fr}
+.sheet.fx{position:fixed;max-width:720px;margin:0 auto}.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sheet .two .go{font-size:23px}.go.w{background:#fff;color:var(--c);border:4px solid var(--c)}
+@media (min-width:820px){.fn .four{display:flex}}
+</style>
+<main id="tb" hidden></main>
 
 <script src="pics.js?v=1227b"></script>
 <script src="scenes.js?v=1227b"></script>
 <script src="bank.js?v=1227b"></script>
-<script src="game.js?v=1227b"></script>
+<script src="bank2.js?v=0102a"></script>
+<script src="camo.js?v=0102b"></script>
+<script src="engine.js?v=0102a"></script>
+<script src="board.js?v=0102a"></script>
+<script src="game.js?v=0102b"></script>
 </body>
 </html>
